@@ -31,7 +31,7 @@ function chap(i){cur=i;const c=D[i],s=st(c),q=c.q.find(q=>!(q.id in S));
 m.innerHTML=`<div class="top"><button class="b" data-x="home">All chapters</button><span id="sc"></span></div><h2>Chapter ${c.n}: ${esc(c.t)}</h2><div class="bar"><i id="br"></i></div><div id="v"></div>`;
 head();const v=document.getElementById('v');
 if(q)v.innerHTML=`<div class="q" id="cd">${qh(q)}</div>`;
-else{const w=c.q.filter(q=>S[q.id]!==q.a);v.innerHTML=`<div class="r"><strong>You scored ${s.r} out of ${s.n}</strong><div class="a">${w.length?'<button class="b p" data-x="wrong">Retry wrong answers</button>':''}${i<D.length-1?`<button class="b ${w.length?'':'p'}" data-c="${i+1}">Next chapter</button>`:''}</div></div>`}
+else{const w=c.q.filter(q=>S[q.id]!==q.a);v.innerHTML=`<div class="r"><strong>You scored ${s.r} out of ${s.n}</strong><div class="a">${w.length?'<button class="b p" data-x="wrong">Retry wrong answers</button>':''}${i<D.length-1?`<button class="b ${w.length?'':'p'}" data-c="${i+1}">Next chapter</button>`:''}<button class="b" data-x="ch">Restart chapter</button></div></div>`}
 scrollTo(0,0)}
 function head(){const s=st(D[cur]);document.getElementById('sc').textContent=s.d<s.n?`Question ${s.d+1} of ${s.n}`:`${s.r} of ${s.n} correct`;document.getElementById('br').style.width=s.d/s.n*100+'%'}
 m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -39,7 +39,7 @@ if(d.q){const q=D[cur].q.find(x=>x.id===d.q);if(q.id in S||Date.now()<lock)retur
 else if(d.c)chap(+d.c);
 else if(d.x==='home')home();
 else if(d.x==='all'){if(confirm('This clears all your answers. Start over?')){S={};save();home()}}
-else{const w=D[cur].q.filter(q=>S[q.id]!==q.a);w.forEach(q=>delete S[q.id]);save();chap(cur)}};
+else{const w=D[cur].q.filter(q=>d.x==='ch'||S[q.id]!==q.a);w.forEach(q=>delete S[q.id]);save();chap(cur)}};
 const EXAM=Date.parse('2026-12-31T10:00:00+03:00');
 function tick(){const e=document.getElementById('t');if(!e)return;const x=Math.ceil((EXAM-Date.now())/1000);
 if(x<=0){e.innerHTML='<h2>The exam has started. Good luck!</h2>';return}
