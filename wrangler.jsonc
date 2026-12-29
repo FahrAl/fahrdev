@@ -1,0 +1,8 @@
+{
+  "name": "fahrdev",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/online"] },
+  "durable_objects": { "bindings": [{ "name": "ONLINE", "class_name": "Online" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Online"] }]
+}
