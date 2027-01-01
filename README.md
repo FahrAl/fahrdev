@@ -1,3 +1,3 @@
-# Intelligent Systems MCQ
+# IT Project Management question bank
 
-Quiz site with a live count of people online. Pushing to `main` deploys it to Cloudflare Workers.
+Quizzes, Memory Mode and worked solutions, with a live count of people online. Pushing to `main` deploys it to Cloudflare Workers.
